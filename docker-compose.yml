@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  server:
+    build: ./server
+    container_name: packetlab_server
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - ./pcaps:/pcaps
+    ports:
+      - "8080:80"
+
+  client:
+    build: ./client
+    container_name: packetlab_client
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    depends_on:
+      - server
+    volumes:
+      - ./pcaps:/pcaps
